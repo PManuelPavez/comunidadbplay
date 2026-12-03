@@ -233,3 +233,17 @@
   .sorteo-ranking__table th, .sorteo-ranking__table td { padding: var(--s-2); font-size: var(--fs-xs); }
   .rank-alias { max-width: 120px; }
 }
+
+/* ---------- Edición fin de año: hero bordó + filetes dorados (igual que el home) ---------- */
+.sorteo-hero { border-color: rgba(255,217,74,.28); box-shadow: var(--sh-lg), inset 0 1px 0 rgba(255,231,132,.25); }
+.sorteo-hero::before {
+  background:
+    radial-gradient(90% 70% at 50% 0%, rgba(255,217,74,.14), transparent 60%),
+    linear-gradient(160deg, rgba(92,12,30,.92) 0%, rgba(42,7,17,.9) 48%, rgba(8,19,13,.92) 100%);
+}
+.sorteo-hero::after {
+  content: ""; position: absolute; inset: 8px; z-index: -1; pointer-events: none;
+  border: 1px solid rgba(255,217,74,.16); border-radius: calc(var(--r-lg) - 6px);
+}
+.sorteo-hero .sorteo-kicker { color: var(--c-gold-2); font-weight: var(--fw-bold); letter-spacing: .22em; }
+.sorteo-hero .sorteo-kicker::before, .sorteo-hero .sorteo-kicker::after { content: "✦"; color: var(--c-gold); margin-inline: .6em; }

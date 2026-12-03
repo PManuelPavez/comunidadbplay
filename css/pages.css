@@ -37,3 +37,115 @@
 .cbu-line { display: grid; grid-template-columns: 90px 1fr auto; gap: var(--s-3); align-items: center; }
 @media (max-width: 560px) { .cbu-line { grid-template-columns: 1fr auto; } .cbu-line .cbu-line__label { grid-column: 1 / -1; } }
 .cbu-line__label { color: var(--c-text-faint); font-size: var(--fs-sm); }
+
+/* ---------- INDEX: SORTEO DE FIN DE AÑO (prioridad del home) ----------
+   Festivo pero sobrio: bordó + verde pino + filetes dorados. */
+.xs-wrap {
+  display: grid; gap: var(--s-4); grid-template-columns: 1fr;
+  padding-block: var(--s-6) var(--s-2);
+}
+@media (min-width: 900px) { .xs-wrap { grid-template-columns: 1.55fr 1fr; align-items: stretch; } }
+
+.xs-hero {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; justify-items: center; text-align: center; gap: var(--s-4);
+  padding: var(--s-10) var(--s-5) var(--s-8);
+  border-radius: var(--r-xl);
+  border: 1px solid rgba(255,217,74,.28);
+  background:
+    radial-gradient(90% 70% at 50% 0%, rgba(255,217,74,.14), transparent 60%),
+    radial-gradient(70% 90% at 0% 100%, rgba(24,210,110,.18), transparent 60%),
+    radial-gradient(70% 90% at 100% 100%, rgba(24,210,110,.12), transparent 60%),
+    linear-gradient(160deg, #5c0c1e 0%, #2a0711 45%, #08130d 100%);
+  box-shadow: var(--sh-lg), inset 0 1px 0 rgba(255,231,132,.25);
+}
+/* Doble filete dorado interior, tipo tarjeta de invitación */
+.xs-hero::before {
+  content: ""; position: absolute; inset: 8px; z-index: -1; pointer-events: none;
+  border: 1px solid rgba(255,217,74,.16); border-radius: calc(var(--r-xl) - 6px);
+}
+/* Estrella superior + luz */
+.xs-hero__ornament {
+  position: absolute; top: -70px; left: 50%; width: 260px; height: 140px; z-index: -1;
+  transform: translateX(-50%);
+  background: radial-gradient(closest-side, rgba(255,217,74,.35), transparent);
+  pointer-events: none;
+}
+.xs-kicker {
+  font-size: var(--fs-xs); font-weight: var(--fw-bold);
+  letter-spacing: .22em; text-transform: uppercase; color: var(--c-gold-2);
+}
+.xs-kicker span { color: var(--c-gold); margin-inline: .4em; }
+.xs-title {
+  font-size: clamp(1.75rem, 5vw, 2.75rem); letter-spacing: -.01em; max-width: 16ch;
+  text-wrap: balance;
+}
+.xs-title em {
+  font-style: normal;
+  background: var(--g-gold); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.xs-sub { color: var(--c-text-soft); max-width: 46ch; font-size: var(--fs-sm); }
+.xs-sub strong { color: var(--c-text); }
+
+.xs-prizes {
+  list-style: none; padding: 0; width: 100%; max-width: 560px;
+  display: grid; gap: var(--s-2); grid-template-columns: 1fr 1fr;
+}
+.xs-prize {
+  display: grid; gap: 2px; padding: var(--s-3) var(--s-3);
+  border-radius: var(--r-md); text-align: center;
+  box-shadow: var(--sh-sm);
+}
+.xs-prize--gold { grid-column: 1 / -1; padding-block: var(--s-4); background: radial-gradient(140% 160% at 0% 0%, #fef9c3, #facc15); color: #1f1300; }
+.xs-prize--silver { background: radial-gradient(140% 160% at 0% 0%, #f1f3f6, #a7adb7); color: #0b0f17; }
+.xs-prize--bronze { background: radial-gradient(140% 160% at 0% 0%, #f3d4ae, #b5773f); color: #2b1500; }
+.xs-prize__rank { font-size: var(--fs-xs); font-weight: var(--fw-bold); letter-spacing: .1em; text-transform: uppercase; opacity: .8; }
+.xs-prize__amount { font-size: var(--fs-lg); font-weight: var(--fw-black); font-variant-numeric: tabular-nums; }
+.xs-prize--gold .xs-prize__amount { font-size: clamp(1.9rem, 6vw, 2.4rem); line-height: 1.05; }
+.xs-prize__amount small { font-size: .6em; font-weight: var(--fw-bold); }
+@media (min-width: 560px) {
+  .xs-prizes { grid-template-columns: 1.3fr 1fr 1fr; align-items: stretch; }
+  .xs-prize--gold { grid-column: auto; }
+  .xs-prize { align-content: center; }
+}
+
+.xs-countdown {
+  display: inline-flex; align-items: center; gap: var(--s-3);
+  padding: var(--s-2) var(--s-4); border-radius: var(--r-pill);
+  background: rgba(0,0,0,.35); border: 1px solid rgba(255,217,74,.22);
+}
+.xs-countdown__label { font-size: var(--fs-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--c-text-soft); }
+.xs-countdown__value { font-weight: var(--fw-black); font-variant-numeric: tabular-nums; color: var(--c-gold-2); }
+
+.xs-ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3); }
+.xs-btn-main {
+  --btn-bg: var(--g-gold); color: var(--c-gold-ink); border: 0;
+  padding-inline: var(--s-8); font-weight: var(--fw-black);
+  box-shadow: 0 0 26px rgba(255,217,74,.35);
+}
+.xs-btn-alt { border-color: rgba(255,217,74,.35); }
+
+/* Tarjeta lateral: puntos */
+.xs-points {
+  display: flex; flex-direction: column; gap: var(--s-4);
+  padding: var(--s-6) var(--s-5);
+  border-radius: var(--r-xl); border: 1px solid var(--c-line);
+  background: var(--g-surface); box-shadow: var(--sh-md);
+}
+.xs-points__title { font-size: var(--fs-md); }
+.xs-points__list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: var(--s-2); flex: 1; }
+.xs-point {
+  display: flex; align-items: center; gap: var(--s-3);
+  padding: var(--s-3); border-radius: var(--r-md);
+  background: var(--c-surface-2); border: 1px solid var(--c-line);
+}
+.xs-point__pts {
+  flex: 0 0 52px; height: 40px; display: grid; place-items: center;
+  border-radius: var(--r-sm); font-weight: var(--fw-black); font-size: var(--fs-md);
+  color: var(--c-green); background: rgba(24,210,110,.1); border: 1px solid rgba(24,210,110,.25);
+}
+.xs-point__pts::after { content: "pts"; font-size: .55em; margin-left: 2px; font-weight: var(--fw-bold); }
+.xs-point__txt { font-size: var(--fs-sm); font-weight: var(--fw-semi); display: grid; }
+.xs-point__txt small { font-weight: var(--fw-med); color: var(--c-text-faint); font-size: var(--fs-xs); }
+.xs-point--top { border-color: rgba(255,217,74,.35); background: linear-gradient(90deg, rgba(255,217,74,.08), var(--c-surface-2)); }
+.xs-point--top .xs-point__pts { color: var(--c-gold-ink); background: var(--g-gold); border: 0; }

@@ -81,6 +81,9 @@
 }
 .fiestas-strip span { color: var(--c-text-soft); font-weight: var(--fw-med); letter-spacing: .08em; text-transform: none; }
 .fiestas-strip .fiestas-star { display: inline-block; color: var(--c-gold); margin-inline: .6em; transform: translateY(-1px); }
+a.fiestas-strip { display: block; transition: filter var(--t-fast); }
+a.fiestas-strip:hover { filter: brightness(1.15); }
+.fiestas-strip__cta { margin-left: .8em; color: var(--c-gold); font-weight: var(--fw-black); letter-spacing: .08em; }
 @media (max-width: 560px) { .fiestas-strip span { display: none; } }
 
 /* ---------- HEADER: filete dorado + guirnalda de luces discretas ---------- */
