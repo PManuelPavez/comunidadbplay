@@ -1,6 +1,7 @@
 // Entrypoint de sorteo.html (migrado a módulos ES).
 import { initMobileMenu, initClock, initReveal, initClipboard } from "../ui.js";
 import { initJurisdiction } from "../geo.js";
+import { initFiestas } from "../fiestas.js";
 import { initChatWidget } from "../chat/widget.js";
 import { initSorteoContent } from "../sorteo/content.js";
 import { initRanking } from "../sorteo/ranking.js";
@@ -16,6 +17,7 @@ function hideLoader() {
 
 window.addEventListener("DOMContentLoaded", () => {
   hideLoader();
+  initFiestas();
   initMobileMenu();
   initClock();
   initReveal();

@@ -1,0 +1,162 @@
+/* =========================================================
+   FIESTAS — capa de temporada (Navidad / Año Nuevo).
+   Todo vive bajo html.theme-fiestas: js/fiestas.js pone la
+   clase solo entre el 1/12 y el 6/1, así que fuera de fecha
+   esta capa no aplica nada. Para quitarla del todo: borrar
+   este archivo, su @import en main.css y js/fiestas.js.
+
+   Criterio: sobrio. La paleta de marca (verde + dorado) ya es
+   navideña; se suma un bordó profundo, filetes dorados, luces
+   discretas en el header y una nevada mínima. Sin personajes
+   ni emojis: la web sigue siendo de soporte.
+   ========================================================= */
+.theme-fiestas {
+  --c-wine:       #7a1028;              /* bordó: acento festivo */
+  --c-wine-glow:  rgba(160,24,56,.22);
+  --c-gold-line:  rgba(255,217,74,.38);
+  --g-festive:    linear-gradient(90deg, transparent, var(--c-gold-line) 20%, rgba(255,231,132,.7) 50%, var(--c-gold-line) 80%, transparent);
+  --g-surface:
+    radial-gradient(120% 160% at 50% 0%, rgba(255,217,74,.06), transparent 55%),
+    radial-gradient(120% 160% at 50% 0%, rgba(24,210,110,.08), transparent 60%),
+    var(--c-surface);
+}
+
+/* ---------- FONDO: el ambiente vira a verde pino + bordó + dorado ---------- */
+.theme-fiestas body::before {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(24,210,110,.14), transparent 42%),
+    radial-gradient(circle at 80% 85%, var(--c-wine-glow), transparent 42%);
+}
+.theme-fiestas body::after {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(255,217,74,.10), transparent 38%),
+    radial-gradient(circle at 12% 78%, rgba(160,24,56,.14), transparent 44%);
+}
+
+/* Nevada mínima: puntos chicos, poca opacidad, solo transform.
+   Va en un div fijo que inyecta js/fiestas.js (body ya usa sus dos pseudo). */
+.fiestas-snow {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden;
+}
+.fiestas-snow::before, .fiestas-snow::after {
+  content: ""; position: absolute; left: 0; right: 0; top: -100%; height: 200%;
+  background-repeat: repeat;
+  will-change: transform;
+  animation: fiestasSnow 60s linear infinite;
+}
+.fiestas-snow::before {
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 18%, rgba(255,255,255,.55), transparent 60%),
+    radial-gradient(1.2px 1.2px at 38% 62%, rgba(255,255,255,.45), transparent 60%),
+    radial-gradient(1.8px 1.8px at 66% 34%, rgba(255,255,255,.5),  transparent 60%),
+    radial-gradient(1.2px 1.2px at 88% 76%, rgba(255,255,255,.4),  transparent 60%);
+  background-size: 420px 420px;
+  opacity: .55;
+}
+.fiestas-snow::after {
+  background-image:
+    radial-gradient(1px 1px at 24% 42%, rgba(255,231,132,.5), transparent 60%),
+    radial-gradient(1px 1px at 54% 12%, rgba(255,255,255,.4), transparent 60%),
+    radial-gradient(1.4px 1.4px at 80% 54%, rgba(255,255,255,.45), transparent 60%);
+  background-size: 300px 300px;
+  opacity: .4;
+  animation-duration: 90s;
+}
+@keyframes fiestasSnow {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(-40px, 50%, 0); }
+}
+
+/* ---------- FRANJA DE SALUDO (inyectada arriba del header) ---------- */
+.fiestas-strip {
+  position: relative; z-index: calc(var(--z-header) + 1);
+  background:
+    linear-gradient(90deg, rgba(122,16,40,.0), rgba(122,16,40,.55) 30%, rgba(122,16,40,.55) 70%, rgba(122,16,40,0)),
+    #0a0608;
+  border-bottom: 1px solid rgba(255,217,74,.18);
+  color: var(--c-gold-2);
+  font-size: var(--fs-xs); font-weight: var(--fw-semi);
+  letter-spacing: .14em; text-transform: uppercase;
+  text-align: center; padding: 7px var(--s-4);
+}
+.fiestas-strip span { color: var(--c-text-soft); font-weight: var(--fw-med); letter-spacing: .08em; text-transform: none; }
+.fiestas-strip .fiestas-star { display: inline-block; color: var(--c-gold); margin-inline: .6em; transform: translateY(-1px); }
+@media (max-width: 560px) { .fiestas-strip span { display: none; } }
+
+/* ---------- HEADER: filete dorado + guirnalda de luces discretas ---------- */
+.theme-fiestas .site-header { border-bottom-color: transparent; }
+.theme-fiestas .site-header::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px;
+  background: var(--g-festive);
+}
+.theme-fiestas .site-header::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 5px;
+  pointer-events: none;
+  /* luces cada 46px alternando dorado / bordó / verde */
+  background:
+    radial-gradient(circle, rgba(255,217,74,.95) 0 1.6px, transparent 2.6px) 0 50% / 138px 5px repeat-x,
+    radial-gradient(circle, rgba(255,90,120,.85) 0 1.6px, transparent 2.6px) 46px 50% / 138px 5px repeat-x,
+    radial-gradient(circle, rgba(56,249,165,.85) 0 1.6px, transparent 2.6px) 92px 50% / 138px 5px repeat-x;
+  filter: drop-shadow(0 0 3px rgba(255,217,74,.55));
+  animation: fiestasTwinkle 3.2s ease-in-out infinite alternate;
+}
+@keyframes fiestasTwinkle { from { opacity: .55; } to { opacity: 1; } }
+
+/* Destello dorado junto al logo */
+.theme-fiestas .brand { position: relative; }
+.theme-fiestas .brand::after {
+  content: "✦"; position: absolute; top: -4px; right: -12px;
+  font-size: 11px; line-height: 1; color: var(--c-gold);
+  text-shadow: 0 0 8px rgba(255,217,74,.8);
+  animation: fiestasTwinkle 2.4s ease-in-out infinite alternate;
+}
+
+/* ---------- HERO (home) ---------- */
+.theme-fiestas .hero-microcopy::before,
+.theme-fiestas .hero-microcopy::after {
+  content: "✦"; color: var(--c-gold); margin-inline: .7em; font-size: .85em;
+}
+
+/* ---------- CARDS: filete dorado superior ---------- */
+.theme-fiestas .card { position: relative; }
+.theme-fiestas .card::before {
+  content: ""; position: absolute; top: -1px; left: 14%; right: 14%; height: 1px;
+  background: var(--g-festive); border-radius: var(--r-pill); pointer-events: none;
+}
+.theme-fiestas .card-link:hover { border-color: rgba(255,217,74,.28); }
+
+/* Badge dorado con brillo que pasa lento */
+.theme-fiestas .badge-gold {
+  background:
+    linear-gradient(110deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%) -200% 0 / 200% 100% no-repeat,
+    var(--g-gold);
+  animation: fiestasShine 5s ease-in-out infinite;
+}
+@keyframes fiestasShine { 0%, 60% { background-position: -200% 0, 0 0; } 100% { background-position: 200% 0, 0 0; } }
+
+/* Números de pasos y títulos de sección con acento dorado */
+.theme-fiestas .step-num { border-color: var(--c-gold-line); }
+.theme-fiestas .faq-heading::after,
+.theme-fiestas .first-steps-title::after {
+  content: " ✦"; color: var(--c-gold); font-size: .6em; vertical-align: .35em;
+}
+
+/* ---------- CHAT: anillo dorado ---------- */
+.theme-fiestas .chat-launcher { box-shadow: var(--sh-md), 0 0 0 2px rgba(255,217,74,.55), 0 0 18px rgba(255,217,74,.25); }
+
+/* ---------- FOOTER ---------- */
+.theme-fiestas .bp-footer { position: relative; border-top-color: transparent; }
+.theme-fiestas .bp-footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: var(--g-festive);
+}
+.fiestas-foot {
+  color: var(--c-gold-2); font-size: var(--fs-sm); font-weight: var(--fw-semi); margin-top: var(--s-3);
+}
+
+/* ---------- Movimiento reducido: todo quieto, se mantiene la estética ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .fiestas-snow { display: none; }
+  .theme-fiestas .site-header::before,
+  .theme-fiestas .brand::after,
+  .theme-fiestas .badge-gold { animation: none; }
+}

@@ -4,6 +4,8 @@
 // portapapeles y FAB de contacto.
 // =========================================================
 
+import { initFiestas } from "./fiestas.js";
+
 // Escapa texto de usuario antes de meterlo con innerHTML.
 export function escapeHTML(s = "") {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -101,6 +103,7 @@ export function initSlider(root) {
 
 // Atajo: inicializa todo lo común de una página pública.
 export function initCommonUI() {
+  initFiestas();
   initMobileMenu();
   initClock();
   initReveal();

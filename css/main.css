@@ -9,3 +9,4 @@
 @import url("components.css");
 @import url("pages.css");
 @import url("chat.css");
+@import url("fiestas.css"); /* temporada: solo aplica con html.theme-fiestas */
