@@ -5,6 +5,7 @@
 // cupos (simulados) y feed (simulado) + tracking de click.
 // =========================================================
 import { db } from "../supabase.js";
+import { SORTEO, countdownText } from "./config.js";
 
 async function loadConfig() {
   const timeout = new Promise((resolve) => setTimeout(() => resolve(null), 4000));
@@ -17,11 +18,15 @@ async function loadConfig() {
     if (!result) return {};
     const { data, error } = result;
     if (error || !data?.length) return {};
-    return data[0];
+    // Una fila vencida (de una edición anterior) no pisa la edición vigente.
+    const row = data[0];
+    if (!row.draw_end || new Date(row.draw_end) <= new Date()) return {};
+    return row;
   } catch { return {}; }
 }
 
 function applyConfig(cfg = {}) {
+  cfg = { kicker: SORTEO.kicker, titulo: SORTEO.titulo, draw_end: SORTEO.cierre, ...cfg };
   const set = (sel, val, prop = "textContent") => { const el = document.querySelector(sel); if (el && val != null) el[prop] = val; };
   set(".sorteo-kicker", cfg.kicker);
   set("#sorteo-title", cfg.titulo);
@@ -48,7 +53,7 @@ function trackClick() {
   const cta = document.querySelector(".sorteos-wa-main");
   cta?.addEventListener("click", () => {
     db.from("sorteo_clicks").insert({
-      page: "sorteo", slug: "SORTEO_001",
+      page: "sorteo", slug: SORTEO.slug,
       user_agent: navigator.userAgent || null, referrer: document.referrer || null,
     }).then(({ error }) => error && console.warn("sorteo click:", error.message));
   });
@@ -58,25 +63,16 @@ function setupCountdown(cfg = {}) {
   const el = document.getElementById("drawCountdown");
   const value = el?.querySelector(".cd-value");
   if (!value) return;
-  const endStr = cfg.draw_end || el.dataset.end;
-  if (!endStr) { value.textContent = "Próximamente"; return; }
-  const end = new Date(endStr);
-  const tick = () => {
-    if (Number.isNaN(end.getTime())) { value.textContent = "Próximamente"; return; }
-    const diff = end - Date.now();
-    if (diff <= 0) { value.textContent = "Cierra hoy"; return; }
-    const m = Math.floor(diff / 60000);
-    const d = Math.floor(m / 1440), h = Math.floor((m % 1440) / 60), min = m % 60;
-    value.textContent = d > 0 ? `${d}d ${h}h ${min}m` : `${h}h ${min}m`;
-  };
+  const endStr = cfg.draw_end || SORTEO.cierre;
+  const tick = () => { value.textContent = countdownText(endStr); };
   tick(); setInterval(tick, 60000);
 }
 
 // Contador de jugadores SIMULADO (presión psicológica). Mantenido a pedido.
 // Arranca en 0 el día de lanzamiento y sube +2 por día hasta el cierre
-// de la tabla (30/9), llegando a ~54.
-const SLOTS_CAMPAIGN_START = new Date("2026-09-03T00:00:00-03:00");
-const SLOTS_CAMPAIGN_END = new Date("2026-09-30T23:59:59-03:00");
+// de la tabla (fechas en js/sorteo/config.js).
+const SLOTS_CAMPAIGN_START = new Date(SORTEO.inicio);
+const SLOTS_CAMPAIGN_END = new Date(SORTEO.cierre);
 const SLOTS_DAILY_INCREMENT = 2;
 
 function computeDailySlotsCount(now = new Date()) {

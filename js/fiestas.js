@@ -34,9 +34,14 @@ export function initFiestas() {
 
   const header = document.querySelector(".site-header");
   if (header) {
-    const strip = document.createElement("div");
+    // Fuera de sorteo.html la franja lleva al Sorteo de fin de año.
+    const onSorteo = /sorteo\.html$/.test(location.pathname);
+    const strip = document.createElement(onSorteo ? "div" : "a");
     strip.className = "fiestas-strip";
-    strip.innerHTML = `<i class="fiestas-star" aria-hidden="true">✦</i>${greeting}<span> · Gracias por elegirnos este año</span><i class="fiestas-star" aria-hidden="true">✦</i>`;
+    if (!onSorteo) strip.href = "sorteo.html";
+    strip.innerHTML = onSorteo
+      ? `<i class="fiestas-star" aria-hidden="true">✦</i>${greeting}<span> · Gracias por elegirnos este año</span><i class="fiestas-star" aria-hidden="true">✦</i>`
+      : `<i class="fiestas-star" aria-hidden="true">✦</i>${greeting}<span> · Participá del Sorteo de fin de año</span><b class="fiestas-strip__cta">Ver premios →</b>`;
     header.before(strip);
   }
 
